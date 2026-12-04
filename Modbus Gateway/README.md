@@ -75,10 +75,16 @@ on, and you can log in with a user that can use `sudo`.
 
 ## Step 3 - Install the gateway software
 
-Log in to the gateway over SSH and run:
+Using this Blueprint added a **Modbus Gateway** template to your Blynk
+account. Find its template ID: in the Blynk Console, go to **Developer
+Zone → My Templates → Modbus Gateway**. The **Info** tab shows it, in
+the form `TMPLxxxxxxxx`.
+
+Log in to the gateway over SSH and run this, with your template ID in
+place of `TMPLxxxxxxxx`:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Blynk-Technologies/modbus-gateway-install/main/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/Blynk-Technologies/modbus-gateway-install/main/install.sh | sudo BLYNK_TEMPLATE_ID=TMPLxxxxxxxx bash
 ```
 
 The installer installs Docker if needed, downloads the gateway (about
@@ -87,8 +93,9 @@ Robustel EG gateway it also switches COM1 and COM2 to RS485 and turns
 Bluetooth on. On other gateways it lists the serial ports and asks which
 one the RS485 bus is on.
 
-It finishes with "Now pair it". Running the same command again later
-updates the gateway and keeps its settings.
+It finishes with "Now pair it". Running the install command again later
+(the template ID can be left out then) updates the gateway and keeps its
+settings.
 
 ## Step 4 - Add the gateway in the Blynk app
 
@@ -98,18 +105,12 @@ Bluetooth.
 
 1. In the Blynk app, tap **Add device** and choose to find devices
    nearby.
-2. Pick the gateway. It appears as **Blynk Modbus Gateway-XXXX**.
-3. When the app asks for a template, choose the one this Blueprint
-   created (**Modbus Gateway**).
+2. Pick the gateway. It appears as **Blynk Modbus Gateway-XXXX**, and is
+   added to your Modbus Gateway template.
 
 The gateway connects over its own internet link and shows as online in
 Blynk within a few seconds. It also reports its own health: CPU, memory,
 disk, CPU temperature, uptime, IP address and model.
-
-If your app doesn't offer a template choice, run the install command
-again with your template ID (from the template's page in the Blynk
-Console), e.g. `... | sudo BLYNK_TEMPLATE_ID=TMPLxxxxxxxx bash`, and add
-the gateway again.
 
 ## Step 5 - Configure your Modbus devices
 
